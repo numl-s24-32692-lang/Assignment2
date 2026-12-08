@@ -106,10 +106,10 @@ Set `NODE_ENV=test` and configure `DB_NAME=ecommerce_test` (or set
 npm test
 ```
 
-When no database settings are present, Jest defaults to
-`localhost:5432/ecommerce_test` with the local `postgres` user. If your `.env`
-sets another database, override its name with `DB_NAME=ecommerce_test` before
-running tests.
+Jest targets `ecommerce_test` by default, even when `.env` points to your
+application database. It reuses the configured connection credentials while
+changing only the database name. To choose another isolated test database, set
+`TEST_DB_NAME` or `TEST_DATABASE_URL`; the database name must contain `test`.
 
 Jest applies the schema to the test database, makes real HTTP requests with
 Supertest, queries PostgreSQL to verify persistence and password hashing, and
